@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Experiment Lab - AI Formulation Sandbox</title>
+    <!-- Tailwind CSS Live CDN -->
+    <script src="https://jsdelivr.net"></script>
+    <style>
+        .glassmorphic {
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+    </style>
+</head>
+<body class="bg-slate-950 text-slate-100 font-sans min-h-screen">
+
+    <!-- Header Navigation -->
+    <nav class="border-b border-slate-800 bg-slate-900/50 backdrop-blur sticky top-0 z-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
+            <div class="flex items-center space-x-3">
+                <span class="text-2xl">🧪</span>
+                <span class="text-xl font-bold tracking-wider bg-gradient-to-r from-emerald-400 to-teal-400 bg-clip-text text-transparent">EXPERIMENT LAB</span>
+            </div>
+            <div class="text-xs text-slate-400 border border-slate-800 px-3 py-1 rounded-full bg-slate-950">
+                v1.0.0 (AI Mock-Simulation)
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Container -->
+    <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+        
+        <!-- Safety Disclaimer Banner -->
+        <div class="mb-8 p-4 bg-amber-950/40 border border-amber-500/30 rounded-xl flex items-start space-x-3">
+            <span class="text-xl mt-0.5">⚠️</span>
+            <div>
+                <h4 class="text-amber-400 font-semibold text-sm">Zaroori Disclaimer / Warning:</h4>
+                <p class="text-xs text-amber-200/80 mt-1 leading-relaxed">
+                    Yeh website ek AI-powered computational mock simulation model hai. Yahan dikhaye gaye outcomes, benefits, aur risks sirf theoretical data par aadharit hain. Yeh kisi bhi asli laboratory testing, medical diagnosis, ya biochemical analysis ka replacement nahi hai. Kisi bhi product ko human use ya consumption ke liye tayaar karne se pehle authoritative government labs (jaise FSSAI, AYUSH) aur safety certifications zaroor lein.
+                </p>
+            </div>
+        </div>
+
+        <!-- Dashboard Layout Grid -->
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+            
+            <!-- Left & Middle: Sandbox Control & Live Analytics -->
+            <div class="lg:col-span-2 space-y-8">
+                
+                <!-- Formulation Control Card -->
+                <div class="glassmorphic rounded-2xl p-6 shadow-xl">
+                    <div class="flex justify-between items-center mb-6">
+                        <div>
+                            <h2 class="text-lg font-bold text-emerald-400">Ingredient Sandbox</h2>
+                            <p class="text-xs text-slate-400">Apne raw ingredients aur quantity (ml/g) select karein</p>
+                        </div>
+                        <button onclick="resetSliders()" class="text-xs text-slate-400 hover:text-slate-200 border border-slate-800 px-3 py-1 rounded-md transition">Reset Form</button>
+                    </div>
+
+                    <!-- Slider Group -->
+                    <div class="space-y-5">
+                        <!-- Ingredient 1 -->
+                        <div>
+                            <div class="flex justify-between text-sm mb-1">
+                                <span class="font-medium text-slate-300">Mulethi Extract (Licorice)</span>
+                                <span class="text-emerald-400 font-mono" id="val-mulethi">40 ml</span>
+                            </div>
+                            <input type="range" id="mulethi" min="0" max="100" value="40" oninput="updateAnalysis()" class="w-full h-2 bg-slate-800 rounded-lg appearance-none cursor-pointer accent-emerald-400">
+                        </div>
+
+                        <!-- Ingredient 2 -->
+                        <div>
+                            <div class="flex justify-between text-sm mb-1">
+                                <span class="font-medium text-slate-300">Dalchini Extract (Cinnamon)</span>
+                                <span class="text-emerald-400 font-mono" id="val-dalchini">20 ml</span>
+                            </div>
+                            <input type="range" id="dalchini" min="0" max="100" value="20" oninput="updateAnalysis()" class="w-full h-2 bg-slate-800 rounded-lg appearance-none cursor-pointer accent-emerald-400">
+                        </div>
+
+                        <!-- Ingredient 3 -->
+                        <div>
+                            <div class="flex justify-between text-sm mb-1">
+                                <span class="font-medium text-slate-300">Vegetable Glycerine (Base)</span>
+                                <span class="text-emerald-400 font-mono" id="val-glycerine">35 ml</span>
+                            </div>
+                            <input type="range" id="glycerine" min="0" max="100" value="35" oninput="updateAnalysis()" class="w-full h-2 bg-slate-800 rounded-lg appearance-none cursor-pointer accent-emerald-400">
+                        </div>
+
+                        <!-- Ingredient 4 -->
+                        <div>
+                            <div class="flex justify-between text-sm mb-1">
+                                <span class="font-medium text-slate-300">Peppermint Oil (Edible)</span>
+                                <span class="text-emerald-400 font-mono" id="val-peppermint">3 ml</span>
+                            </div>
+                            <input type="range" id="peppermint" min="0" max="20" value="3" oninput="updateAnalysis()" class="w-full h-2 bg-slate-800 rounded-lg appearance-none cursor-pointer accent-emerald-400">
+                        </div>
+
+                        <!-- Ingredient 5 -->
+                        <div>
+                            <div class="flex justify-between text-sm mb-1">
+                                <span class="font-medium text-slate-300">Menthol Crystals</span>
+                                <span class="text-emerald-400 font-mono" id="val-menthol">2 g</span>
+                            </div>
+                            <input type="range" id="menthol" min="0" max="10" value="2" oninput="updateAnalysis()" class="w-full h-2 bg-slate-800 rounded-lg appearance-none cursor-pointer accent-emerald-400">
+                        </div>
+                    </div>
+
+                    <!-- Action Buttons -->
+                    <div class="mt-6 pt-6 border-t border-slate-800 flex space-x-4">
+                        <button onclick="saveFormula()" class="flex-1 bg-gradient-to-r from-emerald-500 to-teal-600 hover:from-emerald-400 hover:to-teal-500 text-slate-950 font-bold py-3 px-4 rounded-xl transition shadow-lg shadow-emerald-950/20 active:scale-[0.98]">
+                            Save Formula Setup
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Live Metrics Display Grid -->
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                    <div class="glassmorphic rounded-xl p-4">
+                        <span class="text-xs text-slate-400 uppercase tracking-wider block mb-1">Total Volume</span>
+                        <div class="text-2xl font-mono font-bold text-slate-100" id="metric-volume">100 ml/g</div>
+                    </div>
+                    <div class="glassmorphic rounded-xl p-4">
+                        <span class="text-xs text-slate-400 uppercase tracking-wider block mb-1">Est. Batch Cost</span>
+                        <div class="text-2xl font-mono font-bold text-teal-400" id="metric-cost">₹12.50</div>
+                    </div>
+                    <div class="glassmorphic rounded-xl p-4">
+                        <span class="text-xs text-slate-400 uppercase tracking-wider block mb-1">Safety Status</span>
+                        <div class="text-2xl font-bold text-emerald-400" id="metric-safety">Safe Mix ✅</div>
+                    </div>
+                </div>
+
+                <!-- AI Outcome Diagnostics -->
+                <div class="glassmorphic rounded-2xl p-6 space-y-6">
+                    <h3 class="text-lg font-bold text-slate-200 flex items-center space-x-2">
+                        <span>📊</span> <span>AI Predicted Outcome Diagnostics</span>
+                    </h3>
+
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                        <!-- Expected Benefits -->
+                        <div class="space-y-3">
+                            <h4 class="text-sm font-semibold text-emerald-400 flex items-center space-x-2">
+                                <span>✨</span> <span>Predicted Benefits</span>
+                            </h4>
+                            <ul class="space-y-2 text-xs text-slate-300 list-disc pl-4" id="list-benefits">
+                                <li>Mulethi extract nicotine craving receptors ko trigger hone se rokk sakta hai.</li>
+                                <li>Menthol + Peppermint gale ko strong 'throat hit' ka experience denge bina smoke ke.</li>
+                                <li>Dalchini anti-stress and natural distracting properties provide karegi.</li>
+                            </ul>
+                        </div>
+
+                        <!-- Risks and Warnings -->
+                        <div class="space-y-3">
+                            <h4 class="text-sm font-semibold text-rose-400 flex items-center space-x-2">
+                                <span>⚠️</span> <span>Risks & Side Effects</span>
+                            </h4>
+                            <ul class="space-y-2 text-xs text-slate-300 list-disc pl-4" id="list-risks">
